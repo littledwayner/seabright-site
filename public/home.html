@@ -122,6 +122,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 }
 
 
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .index .tejesta-wm{filter:invert(1) contrast(320%) brightness(1.08);mix-blend-mode:screen}}
+:root[data-theme="dark"] .index .tejesta-wm{filter:invert(1) contrast(320%) brightness(1.08);mix-blend-mode:screen}
 .index .press-wm{height:24px}
 .index .thenri-wm{height:14px}
 .index .salt-wm{height:16px}
@@ -137,15 +139,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 .hero h1,.hero .lede,.hero .cta{grid-column:1;max-width:560px}
 .hero .hero-stage{grid-column:2;grid-row:1 / span 3;align-self:start;justify-self:center;width:100%;max-width:420px;margin-top:8px}
 .heroart{width:100%;height:auto;display:block;overflow:visible}
-.face-group{opacity:0;transition:opacity .9s ease}
+.face-group{opacity:0;transition:opacity .45s ease}
 .face-group.is-active{opacity:1}
 .heroart .ln{fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .heroart .h{stroke:var(--line);stroke-width:1}
 .heroart .c{stroke-width:3.4}
 .heroart .d{stroke:var(--lens);stroke-width:1.25}
 .heroart .draw-path{stroke-dasharray:1;stroke-dashoffset:1}
-.face-group.is-active .draw-path{animation:drawFace 2.6s cubic-bezier(.22,1,.36,1) forwards}
-.face-group.is-active .draw-glasses{animation:drawGlasses 1.6s cubic-bezier(.22,1,.36,1) .85s forwards}
+.face-group.is-active .draw-path{animation:drawFace 1.35s cubic-bezier(.22,1,.36,1) forwards}
+.face-group.is-active .draw-glasses{animation:drawGlasses .95s cubic-bezier(.22,1,.36,1) .45s forwards}
 @keyframes drawFace{to{stroke-dashoffset:0}}
 @keyframes drawGlasses{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){
@@ -304,7 +306,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
   var faces = Array.prototype.slice.call(document.querySelectorAll('#face-cycle .face-group'));
   if (!faces.length) return;
   var idx = 0;
-  var intervalMs = 10500;
+  var intervalMs = 5500;
   var timer = null;
 
   function activate(i) {

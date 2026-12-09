@@ -41,8 +41,8 @@ nav a:hover{color:var(--ink)}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:24px 0 64px}
 h1{margin:0 0 24px;line-height:0}
 .logo-img{display:block;width:min(360px,78vw);height:auto;mix-blend-mode:multiply}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo-img{filter:invert(1);mix-blend-mode:screen}}
-:root[data-theme="dark"] .logo-img{filter:invert(1);mix-blend-mode:screen}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo-img{filter:invert(1) contrast(320%) brightness(1.08);mix-blend-mode:screen}}
+:root[data-theme="dark"] .logo-img{filter:invert(1) contrast(320%) brightness(1.08);mix-blend-mode:screen}
 .brand-link{text-decoration:none;display:inline-block;transition:opacity .2s ease}
 .brand-link:hover{opacity:.78}
 .art-link{display:block;transition:opacity .2s ease}
