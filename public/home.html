@@ -137,20 +137,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 .hero h1,.hero .lede,.hero .cta{grid-column:1;max-width:560px}
 .hero .hero-stage{grid-column:2;grid-row:1 / span 3;align-self:start;justify-self:center;width:100%;max-width:420px;margin-top:8px}
 .heroart{width:100%;height:auto;display:block;overflow:visible}
-.face-group{opacity:0;transition:opacity .45s ease}
+.face-group{opacity:0;transition:opacity .9s ease}
 .face-group.is-active{opacity:1}
-.heroart .ln{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.heroart .ln{fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .heroart .h{stroke:var(--line);stroke-width:1}
-.heroart .c{stroke-width:4}
-.heroart .d{stroke:var(--lens);stroke-width:1.2}
+.heroart .c{stroke-width:3.4}
+.heroart .d{stroke:var(--lens);stroke-width:1.25}
 .heroart .draw-path{stroke-dasharray:1;stroke-dashoffset:1}
-.face-group.is-active .draw-path{animation:drawFace 1.35s cubic-bezier(.22,1,.36,1) forwards}
-.face-group.is-active .draw-glasses{animation:drawGlasses .95s cubic-bezier(.22,1,.36,1) .45s forwards}
+.face-group.is-active .draw-path{animation:drawFace 2.6s cubic-bezier(.22,1,.36,1) forwards}
+.face-group.is-active .draw-glasses{animation:drawGlasses 1.6s cubic-bezier(.22,1,.36,1) .85s forwards}
 @keyframes drawFace{to{stroke-dashoffset:0}}
 @keyframes drawGlasses{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){
   .face-group{transition:none}
   .heroart .draw-path{stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding:44px 24px 36px 24px}
+  .hero h1,.hero .lede,.hero .cta,.hero .index{grid-column:1}
+  .hero .hero-stage{display:none}
+}
+@media (max-width:760px){
+  .hero{padding:32px 18px 36px 24px}
 }
 @media (max-width:980px){
   .hero{grid-template-columns:1fr;padding:44px 24px 36px 24px}
@@ -189,65 +197,73 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 <div class="hero-stage" aria-hidden="true">
 <svg class="heroart" id="face-cycle" viewBox="0 0 480 520">
   <circle class="ln h" cx="240" cy="236" r="208"/>
-  <g class="face-group" data-face="0" style="opacity:1">
-    <path pathLength="1" class="ln draw-path" d="M134 200C132 250 144 292 168 326L196 352Q222 374 240 374Q258 374 284 352L312 326C336 292 348 250 346 200"/>
-    <path pathLength="1" class="ln draw-path" d="M130 200C120 120 170 64 248 62C330 62 366 120 350 200"/>
-    <path pathLength="1" class="ln draw-path" d="M346 190C340 150 300 118 240 120C190 122 160 150 138 196"/>
-    <path pathLength="1" class="ln draw-path" d="M200 96C170 110 150 140 142 184M250 84C214 92 180 116 164 150M290 90C320 100 338 130 344 176"/>
-    <path pathLength="1" class="ln draw-path" d="M150 166Q186 150 218 160M262 160Q294 150 330 166"/>
-    <path pathLength="1" class="ln draw-path" d="M160 219Q184 202 208 219M272 219Q296 202 320 219"/>
-    <circle pathLength="1" class="ln draw-path" cx="184" cy="216" r="6"/><circle pathLength="1" class="ln draw-path" cx="296" cy="216" r="6"/>
-    <path pathLength="1" class="ln draw-path" d="M241 238C240 262 237 278 232 291Q240 299 249 291"/>
-    <path pathLength="1" class="ln draw-path" d="M210 331Q240 354 270 331"/>
-    <path pathLength="1" class="ln draw-path" d="M204 356C204 392 198 416 182 436L62 500M276 356C276 392 282 416 298 436L418 500"/>
-    <circle pathLength="1" class="ln c draw-path draw-glasses" cx="184" cy="215" r="44"/><circle pathLength="1" class="ln c draw-path draw-glasses" cx="296" cy="215" r="44"/>
-    <path pathLength="1" class="ln c draw-path draw-glasses" d="M228 210Q240 200 252 210M140 213L128 209M340 213L352 209"/>
-    <circle pathLength="1" class="ln d draw-path" cx="355" cy="264" r="3.5"/>
+
+  <!-- Face 1: Swept crop, balanced features, gentle smile, round frames, stud -->
+  <g class="face-group is-active" data-face="0">
+    <path class="ln draw-path" pathLength="1" d="M140 198C138 252 152 296 184 332Q240 374 296 332C328 296 342 252 340 198"/>
+    <path class="ln draw-path" pathLength="1" d="M138 196C128 122 176 66 248 64C324 64 358 118 342 196"/>
+    <path class="ln draw-path" pathLength="1" d="M340 188C332 148 292 120 236 122C188 124 162 150 144 194"/>
+    <path class="ln draw-path" pathLength="1" d="M196 98C170 112 154 140 146 182M246 86C212 94 182 116 166 150M286 92C314 104 330 132 336 174"/>
+    <path class="ln draw-path" pathLength="1" d="M154 170Q184 156 214 166M266 166Q296 156 326 170"/>
+    <path class="ln draw-path" pathLength="1" d="M162 218Q184 204 206 218M274 218Q296 204 318 218"/>
+    <circle class="ln draw-path" pathLength="1" cx="184" cy="216" r="5"/><circle class="ln draw-path" pathLength="1" cx="296" cy="216" r="5"/>
+    <path class="ln draw-path" pathLength="1" d="M240 238C239 262 236 277 232 288Q240 295 248 288"/>
+    <path class="ln draw-path" pathLength="1" d="M214 322Q240 338 266 322"/>
+    <path class="ln draw-path" pathLength="1" d="M204 356C204 392 198 416 182 436L62 500M276 356C276 392 282 416 298 436L418 500"/>
+    <circle class="ln c draw-path draw-glasses" pathLength="1" cx="184" cy="215" r="42"/><circle class="ln c draw-path draw-glasses" pathLength="1" cx="296" cy="215" r="42"/>
+    <path class="ln c draw-path draw-glasses" pathLength="1" d="M226 210Q240 202 254 210M142 213L130 209M338 213L350 209"/>
+    <circle class="ln d draw-path" pathLength="1" cx="348" cy="262" r="3"/>
   </g>
-  <g class="face-group" data-face="1" style="opacity:0">
-    <path pathLength="1" class="ln draw-path" d="M138 198C136 254 152 308 184 344Q240 384 296 344C328 308 344 254 342 198"/>
-    <path pathLength="1" class="ln draw-path" d="M136 196C116 140 144 64 240 64C336 64 364 140 344 196"/>
-    <path pathLength="1" class="ln draw-path" d="M240 64C212 108 176 146 140 182M240 64C268 108 304 146 340 182"/>
-    <path pathLength="1" class="ln draw-path" d="M128 168C114 236 116 318 134 396M352 168C366 236 364 318 346 396"/>
-    <path pathLength="1" class="ln draw-path" d="M154 172Q184 158 214 168M266 168Q296 158 326 172"/>
-    <path pathLength="1" class="ln draw-path" d="M162 216Q184 204 206 216M274 216Q296 204 318 216"/>
-    <circle pathLength="1" class="ln draw-path" cx="184" cy="216" r="5.5"/><circle pathLength="1" class="ln draw-path" cx="296" cy="216" r="5.5"/>
-    <path pathLength="1" class="ln draw-path" d="M240 240C239 266 236 280 232 292Q240 298 248 292"/>
-    <path pathLength="1" class="ln draw-path" d="M214 330Q240 346 266 330"/>
-    <path pathLength="1" class="ln draw-path" d="M206 362C204 394 196 418 178 436L64 500M274 362C276 394 284 418 302 436L416 500"/>
-    <rect pathLength="1" class="ln c draw-path draw-glasses" x="142" y="180" width="84" height="68" rx="6"/>
-    <rect pathLength="1" class="ln c draw-path draw-glasses" x="254" y="180" width="84" height="68" rx="6"/>
-    <path pathLength="1" class="ln c draw-path draw-glasses" d="M226 206H254M142 204L130 200M338 204L350 200"/>
+
+  <!-- Face 2: Soft centre-parted hair, refined jawline, gentle smile, square frames -->
+  <g class="face-group" data-face="1">
+    <path class="ln draw-path" pathLength="1" d="M140 198C138 252 154 304 186 338Q240 374 294 338C326 304 342 252 340 198"/>
+    <path class="ln draw-path" pathLength="1" d="M138 196C122 142 148 68 240 68C332 68 358 142 342 196"/>
+    <path class="ln draw-path" pathLength="1" d="M240 68C214 110 178 146 142 182M240 68C266 110 302 146 338 182"/>
+    <path class="ln draw-path" pathLength="1" d="M130 172C118 234 120 310 136 382M350 172C362 234 360 310 344 382"/>
+    <path class="ln draw-path" pathLength="1" d="M156 172Q184 160 214 168M266 168Q296 160 324 172"/>
+    <path class="ln draw-path" pathLength="1" d="M162 216Q184 205 206 216M274 216Q296 205 318 216"/>
+    <circle class="ln draw-path" pathLength="1" cx="184" cy="216" r="5"/><circle class="ln draw-path" pathLength="1" cx="296" cy="216" r="5"/>
+    <path class="ln draw-path" pathLength="1" d="M240 238C239 262 236 277 232 288Q240 294 248 288"/>
+    <path class="ln draw-path" pathLength="1" d="M216 322Q240 336 264 322"/>
+    <path class="ln draw-path" pathLength="1" d="M206 358C204 392 196 416 178 436L64 500M274 358C276 392 284 416 302 436L416 500"/>
+    <rect class="ln c draw-path draw-glasses" pathLength="1" x="144" y="182" width="80" height="64" rx="6"/>
+    <rect class="ln c draw-path draw-glasses" pathLength="1" x="256" y="182" width="80" height="64" rx="6"/>
+    <path class="ln c draw-path draw-glasses" pathLength="1" d="M224 207H256M144 205L132 201M336 205L348 201"/>
   </g>
-  <g class="face-group" data-face="2" style="opacity:0">
-    <path pathLength="1" class="ln draw-path" d="M136 196V294L178 352Q240 376 302 352L344 294V196"/>
-    <path pathLength="1" class="ln draw-path" d="M136 192C126 116 178 54 256 56C320 58 356 96 344 192"/>
-    <path pathLength="1" class="ln draw-path" d="M156 126C184 86 246 74 318 96M172 100C210 72 268 70 326 86"/>
-    <path pathLength="1" class="ln c draw-path draw-glasses" d="M148 164H218M262 164H332"/>
-    <path pathLength="1" class="ln draw-path" d="M162 215Q184 203 206 215M274 215Q296 203 318 215"/>
-    <circle pathLength="1" class="ln draw-path" cx="184" cy="215" r="5.5"/><circle pathLength="1" class="ln draw-path" cx="296" cy="215" r="5.5"/>
-    <path pathLength="1" class="ln draw-path" d="M240 236V290Q240 297 249 291"/>
-    <path pathLength="1" class="ln draw-path" d="M210 328H270"/>
-    <path pathLength="1" class="ln draw-path" d="M204 356C204 392 198 416 182 436L62 500M276 356C276 392 282 416 298 436L418 500"/>
-    <ellipse pathLength="1" class="ln c draw-path draw-glasses" cx="184" cy="215" rx="46" ry="34"/>
-    <ellipse pathLength="1" class="ln c draw-path draw-glasses" cx="296" cy="215" rx="46" ry="34"/>
-    <path pathLength="1" class="ln c draw-path draw-glasses" d="M230 208Q240 199 250 208M138 210L126 206M342 210L354 206"/>
-    <circle pathLength="1" class="ln d draw-path" cx="128" cy="264" r="11"/>
+
+  <!-- Face 3: Styled quiff, defined jaw, natural brows, warm smile, oval frames, small hoop -->
+  <g class="face-group" data-face="2">
+    <path class="ln draw-path" pathLength="1" d="M140 198V292L182 344Q240 370 298 344L340 292V198"/>
+    <path class="ln draw-path" pathLength="1" d="M138 194C130 122 180 62 254 64C316 66 352 104 342 194"/>
+    <path class="ln draw-path" pathLength="1" d="M158 130C186 92 246 80 314 100M176 106C212 80 266 78 320 92"/>
+    <path class="ln draw-path" pathLength="1" d="M152 168Q184 156 216 166M264 166Q296 156 328 168"/>
+    <path class="ln draw-path" pathLength="1" d="M162 215Q184 204 206 215M274 215Q296 204 318 215"/>
+    <circle class="ln draw-path" pathLength="1" cx="184" cy="215" r="5"/><circle class="ln draw-path" pathLength="1" cx="296" cy="215" r="5"/>
+    <path class="ln draw-path" pathLength="1" d="M240 236V287Q240 294 248 288"/>
+    <path class="ln draw-path" pathLength="1" d="M214 322Q240 336 266 322"/>
+    <path class="ln draw-path" pathLength="1" d="M204 356C204 392 198 416 182 436L62 500M276 356C276 392 282 416 298 436L418 500"/>
+    <ellipse class="ln c draw-path draw-glasses" pathLength="1" cx="184" cy="215" rx="44" ry="32"/>
+    <ellipse class="ln c draw-path draw-glasses" pathLength="1" cx="296" cy="215" rx="44" ry="32"/>
+    <path class="ln c draw-path draw-glasses" pathLength="1" d="M228 209Q240 201 252 209M140 211L128 207M340 211L352 207"/>
+    <circle class="ln d draw-path" pathLength="1" cx="132" cy="258" r="9"/>
   </g>
-  <g class="face-group" data-face="3" style="opacity:0">
-    <path pathLength="1" class="ln draw-path" d="M132 212C132 288 176 358 240 364C304 358 348 288 348 212"/>
-    <path pathLength="1" class="ln draw-path" d="M132 204C112 184 114 146 138 134C132 104 158 76 188 80C196 54 232 46 254 62C276 46 312 54 320 80C350 76 376 104 370 134C394 146 396 184 376 204"/>
-    <path pathLength="1" class="ln draw-path" d="M156 174Q184 158 214 168M266 168Q296 158 324 174"/>
-    <path pathLength="1" class="ln draw-path" d="M162 216Q184 204 206 216M274 216Q296 204 318 216"/>
-    <circle pathLength="1" class="ln draw-path" cx="184" cy="216" r="5.5"/><circle pathLength="1" class="ln draw-path" cx="296" cy="216" r="5.5"/>
-    <path pathLength="1" class="ln draw-path" d="M240 238C239 262 236 276 232 288Q240 295 248 288"/>
-    <path pathLength="1" class="ln draw-path" d="M214 326Q240 344 266 326"/>
-    <path pathLength="1" class="ln draw-path" d="M204 358C204 392 198 416 182 436L62 500M276 358C276 392 282 416 298 436L418 500"/>
-    <path pathLength="1" class="ln c draw-path draw-glasses" d="M142 184H226L218 242Q184 256 150 242Z"/>
-    <path pathLength="1" class="ln c draw-path draw-glasses" d="M254 184H338L330 242Q296 256 262 242Z"/>
-    <path pathLength="1" class="ln c draw-path draw-glasses" d="M226 192H254M226 204Q240 196 254 204M142 196L128 192M338 196L352 192"/>
-    <path pathLength="1" class="ln d draw-path" d="M204 436Q240 462 276 436"/>
-    <circle pathLength="1" class="ln d draw-path" cx="240" cy="462" r="5"/>
+
+  <!-- Face 4: Soft curls, balanced face, warm smile, aviator frames, small pendant -->
+  <g class="face-group" data-face="3">
+    <path class="ln draw-path" pathLength="1" d="M136 210C136 284 178 352 240 358C302 352 344 284 344 210"/>
+    <path class="ln draw-path" pathLength="1" d="M136 202C118 184 120 148 142 136C136 108 162 82 190 86C198 62 232 54 252 68C272 54 306 62 314 86C342 82 368 108 362 136C384 148 386 184 368 202"/>
+    <path class="ln draw-path" pathLength="1" d="M156 172Q184 158 214 168M266 168Q296 158 324 172"/>
+    <path class="ln draw-path" pathLength="1" d="M162 216Q184 205 206 216M274 216Q296 205 318 216"/>
+    <circle class="ln draw-path" pathLength="1" cx="184" cy="216" r="5"/><circle class="ln draw-path" pathLength="1" cx="296" cy="216" r="5"/>
+    <path class="ln draw-path" pathLength="1" d="M240 238C239 261 236 275 232 286Q240 293 248 286"/>
+    <path class="ln draw-path" pathLength="1" d="M216 320Q240 335 264 320"/>
+    <path class="ln draw-path" pathLength="1" d="M204 358C204 392 198 416 182 436L62 500M276 358C276 392 282 416 298 436L418 500"/>
+    <path class="ln c draw-path draw-glasses" pathLength="1" d="M144 185H224L216 240Q184 254 152 240Z"/>
+    <path class="ln c draw-path draw-glasses" pathLength="1" d="M256 185H336L328 240Q296 254 264 240Z"/>
+    <path class="ln c draw-path draw-glasses" pathLength="1" d="M224 193H256M224 204Q240 197 256 204M144 197L130 193M336 197L350 193"/>
+    <path class="ln d draw-path" pathLength="1" d="M204 436Q240 460 276 436"/>
+    <circle class="ln d draw-path" pathLength="1" cx="240" cy="460" r="4.5"/>
   </g>
 </svg>
 </div>
@@ -288,17 +304,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
   var faces = Array.prototype.slice.call(document.querySelectorAll('#face-cycle .face-group'));
   if (!faces.length) return;
   var idx = 0;
-  var intervalMs = 7000;
+  var intervalMs = 10500;
   var timer = null;
 
   function activate(i) {
     faces.forEach(function(g, n) {
       if (n === i) {
+        g.style.visibility = 'visible';
+        g.style.opacity = '1';
         g.classList.remove('is-active');
         void g.offsetWidth;
         g.classList.add('is-active');
-        g.style.opacity = '1';
-        g.style.visibility = 'visible';
       } else {
         g.classList.remove('is-active');
         g.style.opacity = '0';
