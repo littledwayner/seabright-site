@@ -39,7 +39,10 @@ nav a{text-decoration:none;color:var(--muted);transition:color .2s ease}
 nav a:hover{color:var(--ink)}
 .crumb{font-size:15px;color:var(--muted);margin:40px 0 0}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:24px 0 64px}
-h1{margin:0 0 20px;font:400 clamp(44px,6vw,74px)/1 var(--serif);letter-spacing:-.01em}
+h1{margin:0 0 24px;line-height:0}
+.logo-img{display:block;width:min(360px,78vw);height:auto;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo-img{filter:invert(1);mix-blend-mode:screen}}
+:root[data-theme="dark"] .logo-img{filter:invert(1);mix-blend-mode:screen}
 .brand-link{text-decoration:none;display:inline-block;transition:opacity .2s ease}
 .brand-link:hover{opacity:.78}
 .art-link{display:block;transition:opacity .2s ease}
@@ -93,15 +96,15 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 <body>
 <header><div class="wrap">
 <a class="mark" href="/home">Seabright Creative</a>
-<nav aria-label="Main"><a href="/brands">Brands</a><a href="/opticians">For opticians</a><a href="/for-brands">For brands</a><a href="/stockists">Stockists</a><a href="/contact">Contact</a></nav>
+<nav aria-label="Main"><a href="/home">Brands</a><a href="/opticians">For opticians</a><a href="/for-brands">For brands</a><a href="/stockists">Stockists</a><a href="/contact">Contact</a></nav>
 </div></header>
 
 <main>
 <div class="wrap">
-<p class="crumb"><a href="/brands">Brands</a> / Tejesta</p>
+<p class="crumb"><a href="/home">Brands</a> / Tejesta</p>
 <div class="hero">
 <div>
-<h1><a class="brand-link" href="https://tejesta.com" target="_blank" rel="noopener noreferrer">Tejesta</a></h1>
+<h1><a class="brand-link" href="https://tejesta.com" target="_blank" rel="noopener noreferrer" aria-label="Tejesta"><img class="logo-img tejesta-hero" src="/images/tejesta-logo.png" alt="Tejesta" width="646" height="163"></a></h1>
 <p class="sub">Art Deco geometry meets the American West.</p>
 <p class="lede">Small-batch spectacles designed in Miami by second-generation optician Jonathan Oberti, crafted from Italian and Japanese acetates and titanium.</p>
 <a class="btn" href="#contact">Request more information</a>
