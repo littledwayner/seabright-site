@@ -144,12 +144,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
   .index .salt-wm{height:13px}
   .index .tejesta-wm{height:17px}
 }
+
+.hero{position:relative;padding:72px 24px 56px 36px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px 40px;align-items:start}
+.hero h1,.hero .lede,.hero .cta{grid-column:1}
+.hero .hero-stage{grid-column:2;grid-row:1 / span 3;align-self:center;justify-self:center;width:100%;max-width:440px}
+.heroart{width:100%;height:auto;display:block;overflow:visible}
+.face-group{opacity:0;transition:opacity .55s ease}
+.face-group[data-face="0"]{opacity:1}
+.heroart .ln{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.heroart .h{stroke:var(--line);stroke-width:1}
+.heroart .c{stroke-width:3.8}
+.heroart .d{stroke:var(--lens);stroke-width:1.2}
+@media (prefers-reduced-motion:reduce){
+  .face-group{transition:none}
+}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding:48px 24px 40px 24px}
+  .hero h1,.hero .lede,.hero .cta,.hero .index{grid-column:1}
+  .hero .hero-stage{display:none}
+}
+@media (max-width:760px){
+  .hero{padding:36px 18px 40px 24px}
+}
+
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="mark" href="/home">Seabright Creative</a>
-<nav aria-label="Main"><a href="/home">Brands</a><a href="/opticians">For opticians</a><a href="/for-brands">For brands</a><a href="/stockists">Stockists</a><a href="/contact">Contact</a></nav>
+<nav aria-label="Main"><a href="/home">Home</a><a href="/opticians">For opticians</a><a href="/for-brands">For brands</a><a href="/stockists">Stockists</a><a href="/contact">Contact</a></nav>
 </div></header>
 <main>
 <div class="wrap hero">
@@ -208,6 +231,71 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
     <g clip-path="url(#cr)"><path d="M262 258L296 172L310 172L276 258Z" style="fill:var(--bg);fill-opacity:.35"/></g>
   </g>
 </svg>
+<div class="hero-stage" aria-hidden="true">
+<svg class="heroart" id="face-cycle" viewBox="0 0 480 520">
+  <circle class="ln h" cx="240" cy="236" r="208"/>
+  <g class="face-group" data-face="0" style="opacity:1">
+    <path class="ln" d="M134 200C132 250 144 292 168 326L196 352Q222 374 240 374Q258 374 284 352L312 326C336 292 348 250 346 200"/>
+    <path class="ln" d="M130 200C120 120 170 64 248 62C330 62 366 120 350 200"/>
+    <path class="ln" d="M346 190C340 150 300 118 240 120C190 122 160 150 138 196"/>
+    <path class="ln" d="M200 96C170 110 150 140 142 184M250 84C214 92 180 116 164 150M290 90C320 100 338 130 344 176"/>
+    <path class="ln" d="M150 166Q186 150 218 160M262 160Q294 150 330 166"/>
+    <path class="ln" d="M160 219Q184 202 208 219M272 219Q296 202 320 219"/>
+    <circle class="ln" cx="184" cy="216" r="6"/><circle class="ln" cx="296" cy="216" r="6"/>
+    <path class="ln" d="M241 238C240 262 237 278 232 291Q240 299 249 291"/>
+    <path class="ln" d="M210 331Q240 354 270 331"/>
+    <path class="ln" d="M204 356C204 392 198 416 182 436L62 500M276 356C276 392 282 416 298 436L418 500"/>
+    <circle class="ln c" cx="184" cy="215" r="44"/><circle class="ln c" cx="296" cy="215" r="44"/>
+    <path class="ln c" d="M228 210Q240 200 252 210M140 213L128 209M340 213L352 209"/>
+    <circle class="ln d" cx="355" cy="264" r="3.5"/>
+  </g>
+  <g class="face-group" data-face="1" style="opacity:0">
+    <path class="ln" d="M138 198C136 254 152 308 184 344Q240 384 296 344C328 308 344 254 342 198"/>
+    <path class="ln" d="M136 196C116 140 144 64 240 64C336 64 364 140 344 196"/>
+    <path class="ln" d="M240 64C212 108 176 146 140 182M240 64C268 108 304 146 340 182"/>
+    <path class="ln" d="M128 168C114 236 116 318 134 396M352 168C366 236 364 318 346 396"/>
+    <path class="ln" d="M154 172Q184 158 214 168M266 168Q296 158 326 172"/>
+    <path class="ln" d="M162 216Q184 204 206 216M274 216Q296 204 318 216"/>
+    <circle class="ln" cx="184" cy="216" r="5.5"/><circle class="ln" cx="296" cy="216" r="5.5"/>
+    <path class="ln" d="M240 240C239 266 236 280 232 292Q240 298 248 292"/>
+    <path class="ln" d="M214 330Q240 346 266 330"/>
+    <path class="ln" d="M206 362C204 394 196 418 178 436L64 500M274 362C276 394 284 418 302 436L416 500"/>
+    <rect class="ln c" x="142" y="180" width="84" height="68" rx="6"/>
+    <rect class="ln c" x="254" y="180" width="84" height="68" rx="6"/>
+    <path class="ln c" d="M226 206H254M142 204L130 200M338 204L350 200"/>
+  </g>
+  <g class="face-group" data-face="2" style="opacity:0">
+    <path class="ln" d="M136 196V294L178 352Q240 376 302 352L344 294V196"/>
+    <path class="ln" d="M136 192C126 116 178 54 256 56C320 58 356 96 344 192"/>
+    <path class="ln" d="M156 126C184 86 246 74 318 96M172 100C210 72 268 70 326 86"/>
+    <path class="ln c" d="M148 164H218M262 164H332"/>
+    <path class="ln" d="M162 215Q184 203 206 215M274 215Q296 203 318 215"/>
+    <circle class="ln" cx="184" cy="215" r="5.5"/><circle class="ln" cx="296" cy="215" r="5.5"/>
+    <path class="ln" d="M240 236V290Q240 297 249 291"/>
+    <path class="ln" d="M210 328H270"/>
+    <path class="ln" d="M204 356C204 392 198 416 182 436L62 500M276 356C276 392 282 416 298 436L418 500"/>
+    <ellipse class="ln c" cx="184" cy="215" rx="46" ry="34"/>
+    <ellipse class="ln c" cx="296" cy="215" rx="46" ry="34"/>
+    <path class="ln c" d="M230 208Q240 199 250 208M138 210L126 206M342 210L354 206"/>
+    <circle class="ln d" cx="128" cy="264" r="11"/>
+  </g>
+  <g class="face-group" data-face="3" style="opacity:0">
+    <path class="ln" d="M132 212C132 288 176 358 240 364C304 358 348 288 348 212"/>
+    <path class="ln" d="M132 204C112 184 114 146 138 134C132 104 158 76 188 80C196 54 232 46 254 62C276 46 312 54 320 80C350 76 376 104 370 134C394 146 396 184 376 204"/>
+    <path class="ln" d="M156 174Q184 158 214 168M266 168Q296 158 324 174"/>
+    <path class="ln" d="M162 216Q184 204 206 216M274 216Q296 204 318 216"/>
+    <circle class="ln" cx="184" cy="216" r="5.5"/><circle class="ln" cx="296" cy="216" r="5.5"/>
+    <path class="ln" d="M240 238C239 262 236 276 232 288Q240 295 248 288"/>
+    <path class="ln" d="M214 326Q240 344 266 326"/>
+    <path class="ln" d="M204 358C204 392 198 416 182 436L62 500M276 358C276 392 282 416 298 436L418 500"/>
+    <path class="ln c" d="M142 184H226L218 242Q184 256 150 242Z"/>
+    <path class="ln c" d="M254 184H338L330 242Q296 256 262 242Z"/>
+    <path class="ln c" d="M226 192H254M226 204Q240 196 254 204M142 196L128 192M338 196L352 192"/>
+    <path class="ln d" d="M204 436Q240 462 276 436"/>
+    <circle class="ln d" cx="240" cy="462" r="5"/>
+  </g>
+</svg>
+</div>
 <h1>Independent eyewear, placed where it belongs.</h1>
 <p class="lede">We represent a focused roster of independent and luxury eyewear houses, placing them in person with Canada’s finest optical shops from Vancouver to Montréal.</p>
 <div class="cta"><a class="btn solid" href="/opticians">I’m an optician</a><a class="btn" href="/for-brands">I’m a brand</a></div>
@@ -239,5 +327,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 <div>© 2026 Seabright Creative Inc.</div>
 </div></footer>
 
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var faces = document.querySelectorAll('#face-cycle .face-group');
+  if (!faces.length || reduced) return;
+  var idx = 0;
+  var intervalMs = 7000;
+  var timer = null;
+  function showFace(nextIdx) {
+    faces.forEach(function(el, i) {
+      el.style.opacity = (i === nextIdx) ? '1' : '0';
+    });
+    idx = nextIdx;
+  }
+  function step() {
+    showFace((idx + 1) % faces.length);
+  }
+  function start() {
+    if (!timer && !document.hidden) timer = setInterval(step, intervalMs);
+  }
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+  document.addEventListener('visibilitychange', function() {
+    if (document.hidden) stop(); else start();
+  });
+  showFace(0);
+  start();
+})();
+</script>
 </body>
 </html>
