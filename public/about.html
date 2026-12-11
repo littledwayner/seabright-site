@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About | Seabright Creative</title>
+<meta name="description" content="About Seabright Creative Inc., our team led by Jerry Knowles, and an interactive map of stockists carrying our client eyewear brands across Canada.">
+<link rel="canonical" href="https://sollays.com/about">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seabright Creative">
+<meta property="og:url" content="https://sollays.com/about">
+<meta property="og:title" content="About | Seabright Creative">
+<meta property="og:description" content="About Seabright Creative Inc., our team led by Jerry Knowles, and an interactive map of stockists carrying our client eyewear brands across Canada.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About | Seabright Creative">
+<meta name="twitter:description" content="About Seabright Creative Inc., our team led by Jerry Knowles, and an interactive map of stockists carrying our client eyewear brands across Canada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;500;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{--bg:#EDF1F0;--ink:#0F2530;--muted:#4C6169;--line:#C5D2D0;--lens:#8CC1B6;--panel:#E1E8E7;
+--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1D25;--ink:#E6EEEC;--muted:#9DB2B3;--line:#2A3F48;--lens:#4F8F85;--panel:#14262F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1D25;--ink:#E6EEEC;--muted:#9DB2B3;--line:#2A3F48;--lens:#4F8F85;--panel:#14262F;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg);scrollbar-gutter:stable}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline;padding-top:28px;padding-bottom:12px}
+.mark{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:opacity .2s ease}
+.mark:hover{opacity:.8}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.04em}
+nav a{text-decoration:none;color:var(--muted);transition:color .2s ease}
+nav a:hover,nav a[aria-current="page"]{color:var(--ink)}
+.page-head{padding:56px 0 36px}
+h1{font:400 clamp(44px,6.8vw,80px)/1.02 var(--serif);letter-spacing:-.01em;margin:0 0 20px;max-width:16ch}
+.lede{max-width:58ch;color:var(--muted);font-size:19px;margin:0}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font:400 clamp(32px,4.6vw,50px)/1.08 var(--serif);margin:0 0 16px;max-width:22ch}
+h3{font:500 20px/1.3 var(--sans);margin:0 0 6px}
+p{margin:0 0 16px;max-width:62ch}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0}
+
+/* Team cards */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+.member-card{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.portrait-box{width:100%;aspect-ratio:4/3;background:var(--bg);border:1px solid var(--line);border-radius:2px;display:grid;place-items:center;overflow:hidden;position:relative}
+.portrait-box svg{width:76%;height:88%}
+.portrait-box .p-ln{fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.portrait-box .p-lens{fill:none;stroke:var(--lens);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.member-role{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.member-bio{font-size:15.5px;line-height:1.55;color:var(--ink);margin:0}
+
+/* Interactive Stockist Map */
+.map-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin:20px 0 18px}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{background:transparent;border:1px solid var(--line);color:var(--muted);font:500 13px/1 var(--sans);letter-spacing:.04em;padding:9px 14px;border-radius:2px;cursor:pointer;transition:all .2s ease}
+.filter-btn:hover,.filter-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.map-shell{position:relative;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--panel)}
+#stockist-map{width:100%;height:460px;z-index:1}
+.leaflet-container{background:var(--panel);font-family:var(--sans)}
+/* Dark mode map tile adjustment so OSM tiles blend cleanly */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.86) contrast(1.08) saturate(.55)}
+}
+:root[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.86) contrast(1.08) saturate(.55)}
+.pin-marker{display:grid;place-items:center;width:22px;height:22px;margin-left:-11px;margin-top:-11px;border-radius:50%;background:var(--ink);border:2.5px solid var(--lens);box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .18s ease,background .18s ease}
+.pin-marker:hover,.pin-marker.is-active{transform:scale(1.25);background:var(--lens)}
+.leaflet-tooltip.stockist-tip{background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:2px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:var(--sans);min-width:210px}
+.leaflet-tooltip.stockist-tip::before{border-top-color:var(--ink)}
+.tip-title{font-weight:600;font-size:15px;line-height:1.3;margin-bottom:2px}
+.tip-loc{font-size:13px;color:var(--muted);margin-bottom:8px}
+.tip-brands{display:flex;flex-wrap:wrap;gap:5px}
+.tip-tag{font-size:11.5px;font-weight:500;padding:2px 7px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--ink)}
+
+.map-footer-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding:14px 18px;border-top:1px solid var(--line);background:var(--panel);font-size:14px;color:var(--muted)}
+.selected-card{color:var(--ink);font-weight:500}
+
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
+
+@media (max-width:900px){
+  .team-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  header .wrap{padding-top:24px;padding-bottom:8px;gap:12px 16px}
+  .mark{font-size:14px}
+  nav{width:100%;justify-content:space-between;gap:8px 10px;font-size:12.5px;letter-spacing:.02em}
+  .page-head{padding:36px 0 28px}
+  .lede{font-size:17px}
+  section{padding:48px 0}
+  #stockist-map{height:380px}
+}
+@media (max-width:380px){
+  nav{justify-content:flex-start;gap:8px 14px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="mark" href="/home">Seabright Creative</a>
+<nav aria-label="Main"><a href="/home">Home</a><a href="/opticians">For opticians</a><a href="/for-brands">For brands</a><a href="/about" aria-current="page">About</a><a href="/contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="wrap page-head">
+<h1>About Seabright Creative.</h1>
+<p class="lede">Independent eyewear representation connecting thoughtful, design-driven optical houses with independent shops across Canada.</p>
+</div>
+
+<section id="team">
+<div class="wrap">
+<h2>Our team</h2>
+<p>Based in Vancouver and working directly with independent dispensaries nationwide, our team pairs curated product assortments with hands-on floor support.</p>
+
+<div class="team-grid">
+  <!-- Jerry Knowles -->
+  <article class="member-card">
+    <div class="portrait-box" aria-hidden="true">
+      <svg viewBox="0 0 240 180">
+        <circle class="p-ln" cx="120" cy="84" r="42" style="stroke:var(--line)"/>
+        <path class="p-ln" d="M84 74C84 106 98 124 120 124C142 124 156 106 156 74"/>
+        <path class="p-ln" d="M82 72C80 42 100 24 124 24C148 24 160 40 156 72"/>
+        <path class="p-ln" d="M92 64Q106 58 116 63M124 63Q134 58 148 64"/>
+        <path class="p-lens" d="M88 68H116V88Q102 94 88 88Z"/>
+        <path class="p-lens" d="M124 68H152V88Q138 94 124 88Z"/>
+        <path class="p-lens" d="M116 74H124"/>
+        <path class="p-ln" d="M120 76V99Q120 103 125 100"/>
+        <path class="p-ln" d="M108 112Q120 119 132 112"/>
+        <path class="p-ln" d="M104 125C104 142 98 152 84 160L44 176M136 125C136 142 142 152 156 160L196 176"/>
+      </svg>
+    </div>
+    <div>
+      <div class="member-role">Founder &amp; Principal</div>
+      <h3>Jerry Knowles</h3>
+      <p class="member-bio">Jerry leads Seabright Creative Inc. with extensive hands-on experience representing independent and architectural eyewear collections across Canada, partnering closely with optical shops on curation, staff education, and long-term brand growth.</p>
+    </div>
+  </article>
+
+  <!-- Team Member 2 -->
+  <article class="member-card">
+    <div class="portrait-box" aria-hidden="true">
+      <svg viewBox="0 0 240 180">
+        <circle class="p-ln" cx="120" cy="84" r="42" style="stroke:var(--line)"/>
+        <path class="p-ln" d="M86 76C86 106 99 124 120 124C141 124 154 106 154 76"/>
+        <path class="p-ln" d="M84 74C78 44 98 24 120 24C142 24 162 44 156 74"/>
+        <path class="p-ln" d="M92 66Q105 59 115 64M125 64Q135 59 148 66"/>
+        <circle class="p-lens" cx="102" cy="78" r="13"/>
+        <circle class="p-lens" cx="138" cy="78" r="13"/>
+        <path class="p-lens" d="M115 77Q120 73 125 77"/>
+        <path class="p-ln" d="M120 78V99Q120 103 125 100"/>
+        <path class="p-ln" d="M109 112Q120 118 131 112"/>
+        <path class="p-ln" d="M105 125C105 142 98 152 84 160L44 176M135 125C135 142 142 152 156 160L196 176"/>
+      </svg>
+    </div>
+    <div>
+      <div class="member-role">Team Member — [Role Title]</div>
+      <h3>[Team Member Name]</h3>
+      <p class="member-bio">[Add bio here — e.g., territory coverage, optical retail background, merchandising support, and client brand specialties.]</p>
+    </div>
+  </article>
+
+  <!-- Team Member 3 -->
+  <article class="member-card">
+    <div class="portrait-box" aria-hidden="true">
+      <svg viewBox="0 0 240 180">
+        <circle class="p-ln" cx="120" cy="84" r="42" style="stroke:var(--line)"/>
+        <path class="p-ln" d="M86 76C86 106 99 124 120 124C141 124 154 106 154 76"/>
+        <path class="p-ln" d="M82 72C72 52 84 24 120 24C156 24 168 52 158 72"/>
+        <path class="p-ln" d="M92 66Q105 60 115 65M125 65Q135 60 148 66"/>
+        <rect class="p-lens" x="87" y="68" width="27" height="19" rx="3"/>
+        <rect class="p-lens" x="126" y="68" width="27" height="19" rx="3"/>
+        <path class="p-lens" d="M114 76H126"/>
+        <path class="p-ln" d="M120 78V99Q120 103 125 100"/>
+        <path class="p-ln" d="M109 112Q120 118 131 112"/>
+        <path class="p-ln" d="M105 125C105 142 98 152 84 160L44 176M135 125C135 142 142 152 156 160L196 176"/>
+      </svg>
+    </div>
+    <div>
+      <div class="member-role">Team Member — [Role Title]</div>
+      <h3>[Team Member Name]</h3>
+      <p class="member-bio">[Add bio here — e.g., territory coverage, optical retail background, merchandising support, and client brand specialties.]</p>
+    </div>
+  </article>
+</div>
+</div>
+</section>
+
+<section id="stockists">
+<div class="wrap">
+<h2>Stockists across Canada</h2>
+<p>Hover over or select any pin on the map to inspect the shop name, city/location, and Seabright client brands carried. Filter by brand below to highlight specific placements.</p>
+
+<div class="map-toolbar">
+  <div class="filter-bar" role="group" aria-label="Filter stockists by brand">
+    <button class="filter-btn" type="button" data-brand="all" aria-pressed="true">All Brands</button>
+    <button class="filter-btn" type="button" data-brand="MYKITA" aria-pressed="false">MYKITA</button>
+    <button class="filter-btn" type="button" data-brand="Press Eyewear" aria-pressed="false">Press Eyewear</button>
+    <button class="filter-btn" type="button" data-brand="Eyevan" aria-pressed="false">Eyevan</button>
+    <button class="filter-btn" type="button" data-brand="T.Henri" aria-pressed="false">T.Henri</button>
+    <button class="filter-btn" type="button" data-brand="SALT. Eyewear" aria-pressed="false">SALT. Eyewear</button>
+    <button class="filter-btn" type="button" data-brand="l.a.Eyeworks" aria-pressed="false">l.a.Eyeworks</button>
+    <button class="filter-btn" type="button" data-brand="Tejesta" aria-pressed="false">Tejesta</button>
+    <button class="filter-btn" type="button" data-brand="Thom Browne" aria-pressed="false">Thom Browne</button>
+    <button class="filter-btn" type="button" data-brand="Sestini" aria-pressed="false">Sestini</button>
+    <button class="filter-btn" type="button" data-brand="Vada" aria-pressed="false">Vada</button>
+    <button class="filter-btn" type="button" data-brand="Ogi" aria-pressed="false">Ogi</button>
+  </div>
+</div>
+
+<div class="map-shell">
+  <div id="stockist-map" role="region" aria-label="Interactive map of Seabright Creative stockists across Canada"></div>
+  <div class="map-footer-bar">
+    <div class="selected-card" id="pin-readout">Hover over a pin on the map to view store details and carried brands.</div>
+    <div>Looking for exact door placements? <a href="/contact#request">Request stockist info</a></div>
+  </div>
+</div>
+<p class="note">Sample stockist pins are plotted across key Canadian optical markets—replace or add entries in the <code>STOCKISTS</code> array inside this page with your exact partner shop names, addresses/coordinates, and brand lists.</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<div><strong>Seabright Creative</strong><br>Independent eyewear representation<br>Vancouver, British Columbia</div>
+<div>hello@seabrighteyewear.ca<br>000 000 0000</div>
+<div>© 2026 Seabright Creative Inc.</div>
+</div></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+  // Update with exact stockist shops, coordinates, and carried client brands
+  var STOCKISTS = [
+    { name: "Gastown Optical Studio", city: "Vancouver, BC", lat: 49.2835, lng: -123.1068, brands: ["MYKITA", "Press Eyewear", "l.a.Eyeworks", "Tejesta"] },
+    { name: "South Granville Eyewear", city: "Vancouver, BC", lat: 49.2636, lng: -123.1384, brands: ["Eyevan", "SALT. Eyewear", "T.Henri", "Vada"] },
+    { name: "Oak Bay Vision Collective", city: "Victoria, BC", lat: 48.4262, lng: -123.3119, brands: ["SALT. Eyewear", "l.a.Eyeworks", "Ogi"] },
+    { name: "17th Ave Optical House", city: "Calgary, AB", lat: 51.0383, lng: -114.0736, brands: ["MYKITA", "Eyevan", "Thom Browne", "Sestini"] },
+    { name: "High Street Frame & Lens", city: "Edmonton, AB", lat: 53.5413, lng: -113.5326, brands: ["Press Eyewear", "SALT. Eyewear", "Tejesta"] },
+    { name: "Yorkville Sight & Frame", city: "Toronto, ON", lat: 43.6708, lng: -79.3936, brands: ["MYKITA", "Thom Browne", "T.Henri", "Eyevan", "l.a.Eyeworks"] },
+    { name: "Queen West Optical Co.", city: "Toronto, ON", lat: 43.6484, lng: -79.4021, brands: ["Press Eyewear", "Tejesta", "Vada", "Ogi"] },
+    { name: "Glebe Eyecare Gallery", city: "Ottawa, ON", lat: 45.4028, lng: -75.6914, brands: ["SALT. Eyewear", "Sestini", "Ogi"] },
+    { name: "Mile End Lunetterie", city: "Montréal, QC", lat: 45.5245, lng: -73.5978, brands: ["MYKITA", "Eyevan", "Press Eyewear", "Vada"] },
+    { name: "Saint-Jean Optique", city: "Québec City, QC", lat: 46.8108, lng: -71.2145, brands: ["SALT. Eyewear", "l.a.Eyeworks", "Sestini"] }
+  ];
+
+  var readout = document.getElementById("pin-readout");
+  var activeBrand = "all";
+  var markers = [];
+
+  function buildTooltipHtml(shop) {
+    var tags = shop.brands.map(function(b) {
+      return '<span class="tip-tag">' + b + '</span>';
+    }).join("");
+    return '<div class="tip-title">' + shop.name + '</div>' +
+           '<div class="tip-loc">' + shop.city + '</div>' +
+           '<div class="tip-brands">' + tags + '</div>';
+  }
+
+  function updateReadout(shop) {
+    if (!shop) {
+      readout.textContent = "Hover over a pin on the map to view store details and carried brands.";
+      return;
+    }
+    readout.textContent = shop.name + " (" + shop.city + ") — Carries: " + shop.brands.join(", ");
+  }
+
+  if (typeof L !== "undefined") {
+    var map = L.map("stockist-map", {
+      center: [50.5, -96.5],
+      zoom: 4,
+      scrollWheelZoom: false
+    });
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+
+    var group = L.featureGroup();
+
+    STOCKISTS.forEach(function(shop) {
+      var icon = L.divIcon({
+        className: "pin-marker",
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
+      });
+
+      var marker = L.marker([shop.lat, shop.lng], { icon: icon });
+      marker.bindTooltip(buildTooltipHtml(shop), {
+        direction: "top",
+        offset: [0, -10],
+        className: "stockist-tip",
+        sticky: false
+      });
+
+      marker.on("mouseover", function() {
+        updateReadout(shop);
+      });
+      marker.on("click", function() {
+        marker.openTooltip();
+        updateReadout(shop);
+      });
+
+      markers.push({ shop: shop, marker: marker });
+      group.addLayer(marker);
+    });
+
+    group.addTo(map);
+    if (STOCKISTS.length > 0) {
+      map.fitBounds(group.getBounds().pad(0.18));
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        activeBrand = btn.getAttribute("data-brand");
+        document.querySelectorAll(".filter-btn").forEach(function(b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+
+        var visibleCount = 0;
+        markers.forEach(function(item) {
+          var matches = (activeBrand === "all") || (item.shop.brands.indexOf(activeBrand) !== -1);
+          var el = item.marker.getElement();
+          if (matches) {
+            if (!map.hasLayer(item.marker)) item.marker.addTo(map);
+            if (el) {
+              el.style.opacity = "1";
+              el.classList.toggle("is-active", activeBrand !== "all");
+            }
+            visibleCount++;
+          } else {
+            if (el) el.style.opacity = "0.2";
+            item.marker.closeTooltip();
+          }
+        });
+
+        readout.textContent = (activeBrand === "all")
+          ? "Showing all " + STOCKISTS.length + " stockists. Hover over a pin to inspect store details."
+          : activeBrand + " carried at " + visibleCount + " highlighted stockist" + (visibleCount === 1 ? "" : "s") + ". Hover a pin for details.";
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
